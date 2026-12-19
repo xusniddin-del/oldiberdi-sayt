@@ -469,7 +469,7 @@ footer a:hover{color:var(--brand)}
   <div><a class="logo" href="#" style="display:flex"><img src="img/icon-192.png" alt="" width="36" height="36"><b>Oldi<span>-</span>Berdi</b></a><p style="margin-top:12px;max-width:300px">Qarz daftaringiz doim yoningizda — telefonda va kompyuterda.</p></div>
   <div><h4>Ilova</h4><a data-link="app">Brauzerda ochish</a><a data-link="apk">Android</a><a href="#" data-modal="ios">iPhone</a><a href="#" data-modal="win">Windows</a><a href="#" data-modal="mac">Mac</a></div>
   <div><h4>Sayt</h4><a href="#imkoniyatlar">Imkoniyatlar</a><a href="#narxlar">Narxlar</a><a href="#savollar">Savollar</a></div>
-  <div><h4>Aloqa</h4><a data-link="bot">Telegram bot</a><a data-link="dev">Dasturchiga yozish</a><a data-link="tel" id="tel-l"></a></div>
+  <div><h4>Aloqa</h4><a data-link="bot">Telegram bot</a><a data-link="dev">Dasturchiga yozish</a></div>
   <div class="copy"><span>© <span id="yr">2026</span> Oldi-Berdi. Barcha huquqlar himoyalangan.</span><a class="studio" href="https://vectorstudiya.uz" target="_blank" rel="noopener"><span class="vs-mut">Ishlab chiqdi:</span><svg class="vs-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.7 .8h18.6l2.3 4.4H.4z"/><path d="M.6 8.2h7.1l4.3 6.6 4.3-6.6h7.1L12 23.4z"/></svg><b>Vector Studio</b></a></div>
  </div>
 </footer>
@@ -487,12 +487,12 @@ const CFG={
   win7_64:'https://github.com/xusniddin-del/oldiberdi-sayt/releases/latest/download/Oldi-Berdi-Setup-Win7-64bit.exe',
   win7_32:'https://github.com/xusniddin-del/oldiberdi-sayt/releases/latest/download/Oldi-Berdi-Setup-Win7-32bit.exe',
   bot:'https://t.me/oldi_berd_bot', botPrem:'https://t.me/oldi_berd_bot?start=premium',
-  dev:'https://t.me/mot_075', tel:'+998 90 832 44 36',
+  dev:'https://t.me/mot_075',
   price:{month:19900,year:199000,biz:49000,bizyear:490000}
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-$$('[data-link]').forEach(a=>{const k=a.dataset.link;if(k==='tel'){a.href='tel:'+CFG.tel.replace(/\s/g,'');a.textContent=CFG.tel;return}a.href=CFG[k];if(/^https?:/.test(CFG[k])&&k!=='app'&&k!=='apk'){a.target='_blank';a.rel='noopener'}});
+$$('[data-link]').forEach(a=>{const k=a.dataset.link;a.href=CFG[k];if(/^https?:/.test(CFG[k])&&k!=='app'&&k!=='apk'){a.target='_blank';a.rel='noopener'}});
 $('#yr').textContent=new Date().getFullYear();
 addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>8),{passive:true});
 
